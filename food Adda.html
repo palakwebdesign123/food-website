@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOOD ADDA | Your Cravings, Our Passion</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--red:#ed2027;--yellow:#ffc928;--black:#151515;--white:#fff;--gray:#f5f5f5}
+body{font-family:Poppins,sans-serif;color:var(--black)}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+header{background:#151515;color:white;padding:15px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000}
+.logo{font-size:27px;font-weight:900;color:var(--yellow)}
+.logo span{color:var(--red)}
+nav{display:flex;align-items:center;gap:18px}
+nav a{font-size:13px;font-weight:600}
+nav a:hover{color:var(--yellow)}
+.btn{display:inline-block;background:var(--red);color:white;border:0;padding:12px 22px;border-radius:30px;font-weight:700;transition:.3s}
+.btn:hover{background:var(--yellow);color:black;transform:translateY(-3px);box-shadow:0 5px 20px #ffc92866}
+.cart-btn{background:var(--yellow);color:black;padding:10px 14px;border-radius:25px}
+#menuToggle{display:none;background:none;border:0;color:white;font-size:27px}
+.hero{min-height:600px;background:linear-gradient(110deg,#151515 45%,#333);display:flex;align-items:center;justify-content:space-between;padding:70px 8%;color:white;overflow:hidden}
+.hero-content{max-width:550px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.15;font-weight:900}
+.hero h1 span{color:var(--yellow)}
+.hero h3{color:var(--red);margin:18px 0;font-size:22px}
+.hero p{color:#ddd;line-height:1.8;margin-bottom:28px}
+.hero-image{width:45%;max-width:520px;height:420px;object-fit:cover;border-radius:25px;filter:drop-shadow(0 15px 25px #000);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-15px) rotate(2deg)}}
+section{padding:75px 8%}
+.section-title{text-align:center;font-size:35px;font-weight:900;margin-bottom:12px}
+.section-title span{color:var(--red)}
+.section-subtitle{text-align:center;color:#777;margin-bottom:40px}
+.menu-section,.gallery,.contact{background:var(--gray)}
+.category-heading{margin:40px 0 20px;font-size:24px;border-left:5px solid var(--red);padding-left:12px}
+.food-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.food-card{background:white;border-radius:17px;overflow:hidden;box-shadow:0 5px 20px #0001;transition:.3s;text-align:center}
+.food-card:hover{transform:translateY(-8px);box-shadow:0 12px 25px #0002}
+.food-card img{width:100%;height:180px;object-fit:cover}
+.food-info{padding:17px}
+.food-info h3{font-size:16px;margin-bottom:8px}
+.food-info p{font-size:12px;color:#777;min-height:38px}
+.food-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px}
+.price{color:var(--red);font-size:19px;font-weight:800}
+.add-btn{background:#151515;color:white;border:0;border-radius:20px;padding:9px 13px;font-size:12px;font-weight:bold}
+.add-btn:hover{background:var(--red)}
+.offers{background:#191919;color:white}
+.offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.offer-card{background:linear-gradient(120deg,#ed2027,#a90c15);border-radius:18px;padding:35px;display:flex;justify-content:space-between;align-items:center;min-height:180px;transition:.3s}
+.offer-card:nth-child(even){background:linear-gradient(120deg,#ffc928,#e99a00);color:black}
+.offer-card:hover{transform:scale(1.02)}
+.offer-card h3{font-size:23px}
+.offer-card p{margin-top:10px;font-size:13px}
+.offer-emoji{font-size:60px}
+.about{display:flex;align-items:center;gap:55px}
+.about img{width:45%;height:390px;object-fit:cover;border-radius:20px;box-shadow:12px 12px 0 var(--yellow)}
+.about-content h2{font-size:35px;margin-bottom:18px}
+.about-content h2 span{color:var(--red)}
+.about-content p{color:#666;line-height:1.9;margin-bottom:20px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.gallery-grid img{width:100%;height:230px;object-fit:cover;border-radius:15px;transition:.4s}
+.gallery-grid img:hover{transform:scale(1.04);filter:brightness(.85)}
+.cart-box{max-width:850px;margin:auto;background:#f7f7f7;padding:30px;border-radius:18px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #ddd}
+.cart-item h4{font-size:14px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{border:0;background:var(--red);color:white;width:27px;height:27px;border-radius:50%;font-weight:bold}
+.remove{background:#333!important}
+.empty-cart{text-align:center;color:#777;padding:25px}
+.cart-total{margin-top:25px;text-align:right}
+.cart-total h3{margin-bottom:15px}
+.contact-container{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact-info h3{font-size:25px;margin-bottom:20px}
+.contact-info p{margin:15px 0;color:#555}
+.contact-form{background:white;padding:28px;border-radius:18px;box-shadow:0 5px 20px #0001}
+.contact-form input,.contact-form textarea{width:100%;padding:13px;margin-bottom:15px;border:1px solid #ddd;border-radius:8px;font-family:inherit}
+.contact-form textarea{resize:vertical;min-height:110px}
+footer{background:#151515;color:white;padding:50px 8% 20px}
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+footer h3{color:var(--yellow);margin-bottom:18px}
+footer p,footer a{display:block;font-size:13px;color:#bbb;margin-bottom:10px}
+footer a:hover{color:var(--yellow)}
+.copyright{text-align:center;border-top:1px solid #444;padding-top:20px;margin-top:30px;color:#aaa;font-size:12px}
+#toast{position:fixed;bottom:25px;right:20px;background:#171717;color:white;padding:15px 22px;border-radius:10px;z-index:2000;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}
+#toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1000px){.food-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:750px){
+header{padding:15px 5%}
+#menuToggle{display:block}
+nav{display:none;position:absolute;top:65px;left:0;width:100%;background:#151515;padding:25px;flex-direction:column}
+nav.active{display:flex}
+.hero{flex-direction:column;text-align:center;padding:65px 6%}
+.hero-image{width:100%;height:300px;margin-top:35px}
+.about{flex-direction:column}
+.about img{width:100%;height:300px}
+.offer-grid,.contact-container,.footer-grid{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+section{padding:55px 5%}
+}
+@media(max-width:450px){
+.food-grid,.gallery-grid{grid-template-columns:1fr}
+.hero h1{font-size:39px}
+.offer-card{padding:22px}
+.offer-emoji{font-size:40px}
+.cart-item{flex-wrap:wrap}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="#home" class="logo">FOOD <span>ADDA</span></a>
+<button id="menuToggle" onclick="toggleMenu()">☰</button>
+<nav id="navbar">
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#menu">Menu</a>
+<a href="#offers">Special Offers</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact Us</a>
+<a href="#cart" class="cart-btn">🛒 Cart (<span id="cartCount">0</span>)</a>
+<a href="#menu" class="btn">Order Now</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>WELCOME TO <span>FOOD ADDA</span></h1>
+<h3>Your Cravings, Our Passion!</h3>
+<p>Delicious Food, Amazing Taste! Freshly prepared fast food to satisfy every craving. Experience happiness in every bite.</p>
+<a href="#menu" class="btn">Explore Menu</a>
+<a href="#cart" class="btn" style="background:#ffc928;color:black">Order Now</a>
+</div>
+<img class="hero-image" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000&q=90" alt="Restaurant style burger">
+</section>
+
+<section class="menu-section" id="menu">
+<h2 class="section-title">OUR <span>DELICIOUS MENU</span></h2>
+<p class="section-subtitle">Fresh ingredients. Amazing flavours. Unforgettable taste!</p>
+<div id="menuContainer"></div>
+</section>
+
+<section class="offers" id="offers">
+<h2 class="section-title">SPECIAL <span>OFFERS</span></h2>
+<p class="section-subtitle" style="color:#bbb">More food, more happiness, more savings!</p>
+<div class="offer-grid">
+<div class="offer-card"><div><h3>BUY 1 GET 1 FREE</h3><p>On selected burgers. Limited offer!</p></div><div class="offer-emoji">🍔</div></div>
+<div class="offer-card"><div><h3>COMBO AT ₹149</h3><p>Delicious combo meals starting at ₹149.</p></div><div class="offer-emoji">🍟</div></div>
+<div class="offer-card"><div><h3>WEEKEND SPECIAL</h3><p>Enjoy amazing weekend food deals!</p></div><div class="offer-emoji">🍕</div></div>
+<div class="offer-card"><div><h3>STUDENT DISCOUNT</h3><p>Special student deals. Show your valid ID.</p></div><div class="offer-emoji">🎓</div></div>
+</div>
+</section>
+
+<section class="about" id="about">
+<img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&q=90" alt="Modern restaurant interior">
+<div class="about-content">
+<h2>ABOUT <span>FOOD ADDA</span></h2>
+<p>FOOD ADDA is your favourite destination for delicious, fresh and affordable fast food. We serve mouth-watering burgers, pizzas, fries, pasta, rolls and refreshing beverages. Our goal is to make every food experience special with great taste and quality.</p>
+<p>We believe every bite should bring happiness. Visit FOOD ADDA and enjoy your favourite food!</p>
+<a href="#menu" class="btn">Explore Our Food</a>
+</div>
+</section>
+
+<section class="gallery" id="gallery">
+<h2 class="section-title">FOOD <span>GALLERY</span></h2>
+<p class="section-subtitle">A little look at our delicious world!</p>
+<div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=700&q=90" alt="Cheese burger">
+<img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=700&q=90" alt="Pizza">
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700&q=90" alt="French fries">
+<img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=700&q=90" alt="Sandwich">
+<img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700&q=90" alt="Pasta">
+<img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700&q=90" alt="Cold coffee">
+</div>
+</section>
+
+<section class="cart-section" id="cart">
+<h2 class="section-title">YOUR <span>SHOPPING CART 🛒</span></h2>
+<p class="section-subtitle">Review your favourite food before ordering.</p>
+<div class="cart-box">
+<div id="cartItems"><div class="empty-cart">Your cart is empty! 🍔</div></div>
+<div class="cart-total">
+<h3>Subtotal: ₹<span id="subtotal">0</span></h3>
+<h3>Total: ₹<span id="total">0</span></h3>
+<button class="btn" onclick="checkout()">Place Order →</button>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2 class="section-title">CONTACT <span>US</span></h2>
+<p class="section-subtitle">We would love to hear from you!</p>
+<div class="contact-container">
+<div class="contact-info">
+<h3>Get In Touch</h3>
+<p>📍 Address: Your Restaurant Address, Your City</p>
+<p>📞 Phone: +91 XXXXX XXXXX</p>
+<p>✉️ Email: foodadda@example.com</p>
+<p>🕒 Opening Hours: 10:00 AM – 10:00 PM</p>
+<h3 style="margin-top:30px">FOOD ADDA</h3>
+<p>Your Cravings, Our Passion!</p>
+</div>
+<form class="contact-form" id="contactForm">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Email Address" required>
+<input type="tel" placeholder="Mobile Number" pattern="[0-9]{10}" maxlength="10" required>
+<textarea placeholder="Your Message" required></textarea>
+<button type="submit" class="btn">Send Message</button>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div><h2 class="logo">FOOD <span>ADDA</span></h2><p style="margin-top:15px">Your Cravings, Our Passion! Delicious food made with love.</p></div>
+<div><h3>Quick Links</h3><a href="#home">Home</a><a href="#about">About Us</a><a href="#menu">Our Menu</a><a href="#offers">Special Offers</a><a href="#contact">Contact</a></div>
+<div><h3>Contact Information</h3><p>📍 Your City, India</p><p>📞 +91 XXXXX XXXXX</p><p>✉️ foodadda@example.com</p><p>Instagram | Facebook | YouTube</p></div>
+</div>
+<div class="copyright">© 2026 FOOD ADDA. All Rights Reserved. Designed with ❤️ for Food Lovers.</div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const foods=[
+{category:"🍔 Burgers",items:[
+["Classic Veg Burger",79,"Fresh vegetable burger","https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"],
+["Cheese Burger",99,"Burger with melted cheese","https://images.unsplash.com/photo-1550547660-d9450f859349?w=500"],
+["Double Cheese Burger",129,"Double cheese burger","https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500"],
+["Crispy Paneer Burger",119,"Crispy paneer burger","https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=500"]
+]},
+{category:"🍕 Pizza",items:[
+["Margherita Pizza",149,"Classic cheese pizza","https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=500"],
+["Farmhouse Pizza",199,"Fresh vegetables and cheese","https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500"],
+["Cheese Burst Pizza",229,"Extra cheesy pizza","https://images.unsplash.com/photo-1579751626657-72bc17010498?w=500"],
+["Paneer Tikka Pizza",249,"Spicy paneer topping","https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=500"]
+]},
+{category:"🍟 Snacks",items:[
+["French Fries",69,"Golden crispy fries","https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500"],
+["Peri Peri Fries",89,"Spicy peri peri fries","https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=500"],
+["Cheese Garlic Bread",109,"Garlic bread with cheese","https://images.unsplash.com/photo-1573140247632-f8fd74997d5c?w=500"],
+["Veg Sandwich",79,"Fresh vegetable sandwich","https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=500"],
+["White Sauce Pasta",139,"Creamy white sauce pasta","https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500"]
+]},
+{category:"🌯 Rolls & Wraps",items:[
+["Veg Frankie",89,"Tasty vegetable frankie","https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=500"],
+["Paneer Roll",119,"Delicious paneer roll","https://images.unsplash.com/photo-1626074353765-517a681e40be?w=500"],
+["Cheese Wrap",129,"Cheesy vegetable wrap","https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=500"]
+]},
+{category:"🥤 Beverages",items:[
+["Cold Coffee",89,"Chilled creamy coffee","https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500"],
+["Chocolate Shake",109,"Rich chocolate shake","https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=500"],
+["Oreo Shake",119,"Creamy cookie shake","https://images.unsplash.com/photo-1577805947697-89e18249d767?w=500"],
+["Fresh Lime Soda",59,"Refreshing lime drink","https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=500"]
+]}
+];
+
+const menuContainer=document.getElementById("menuContainer");
+
+foods.forEach(group=>{
+const heading=document.createElement("h3");
+heading.className="category-heading";
+heading.textContent=group.category;
+menuContainer.appendChild(heading);
+
+const grid=document.createElement("div");
+grid.className="food-grid";
+
+group.items.forEach(item=>{
+const [name,price,description,image]=item;
+const card=document.createElement("div");
+card.className="food-card";
+card.innerHTML=`
+<img src="${image}" alt="${name}" loading="lazy">
+<div class="food-info">
+<h3>${name}</h3>
+<p>${description}</p>
+<div class="food-bottom">
+<span class="price">₹${price}</span>
+<button class="add-btn">+ Add to Cart</button>
+</div>
+</div>`;
+card.querySelector("button").addEventListener("click",()=>addToCart(name,price));
+grid.appendChild(card);
+});
+menuContainer.appendChild(grid);
+});
+
+let cart=[];
+
+function addToCart(name,price){
+const existing=cart.find(item=>item.name===name);
+if(existing){existing.quantity++}
+else{cart.push({name,price,quantity:1})}
+updateCart();
+showToast(name+" added to cart!");
+}
+
+function changeQuantity(name,amount){
+const item=cart.find(item=>item.name===name);
+if(!item)return;
+item.quantity+=amount;
+if(item.quantity<=0)cart=cart.filter(item=>item.name!==name);
+updateCart();
+}
+
+function removeItem(name){
+cart=cart.filter(item=>item.name!==name);
+updateCart();
+showToast("Item removed from cart");
+}
+
+function updateCart(){
+const cartItems=document.getElementById("cartItems");
+let subtotal=0,count=0;
+cartItems.innerHTML="";
+
+if(cart.length===0){
+cartItems.innerHTML='<div class="empty-cart">Your cart is empty! 🍔</div>';
+}
+
+cart.forEach(item=>{
+subtotal+=item.price*item.quantity;
+count+=item.quantity;
+
+const div=document.createElement("div");
+div.className="cart-item";
+const name=document.createElement("h4");
+name.textContent=item.name+" - ₹"+item.price;
+
+const controls=document.createElement("div");
+controls.className="qty";
+
+const minus=document.createElement("button");
+minus.textContent="-";
+minus.onclick=()=>changeQuantity(item.name,-1);
+
+const quantity=document.createElement("span");
+quantity.textContent=item.quantity;
+
+const plus=document.createElement("button");
+plus.textContent="+";
+plus.onclick=()=>changeQuantity(item.name,1);
+
+const remove=document.createElement("button");
+remove.textContent="×";
+remove.className="remove";
+remove.onclick=()=>removeItem(item.name);
+
+controls.append(minus,quantity,plus,remove);
+div.append(name,controls);
+cartItems.appendChild(div);
+});
+
+document.getElementById("subtotal").textContent=subtotal;
+document.getElementById("total").textContent=subtotal;
+document.getElementById("cartCount").textContent=count;
+}
+
+function checkout(){
+if(cart.length===0){
+showToast("Please add some food to your cart!");
+return;
+}
+const details=cart.map(item=>item.name+" x "+item.quantity).join("\n");
+const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
+alert("FOOD ADDA ORDER SUMMARY\n\n"+details+"\n\nTotal Amount: ₹"+total+"\n\nThank you for choosing FOOD ADDA!");
+}
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+e.preventDefault();
+showToast("Thank you! Your message has been received.");
+this.reset();
+});
+
+function toggleMenu(){
+document.getElementById("navbar").classList.toggle("active");
+}
+
+document.querySelectorAll("#navbar a").forEach(link=>{
+link.addEventListener("click",()=>{
+document.getElementById("navbar").classList.remove("active");
+});
+});
+
+let toastTimer;
+function showToast(message){
+const toast=document.getElementById("toast");
+toast.textContent=message;
+toast.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>toast.classList.remove("show"),2500);
+}
+</script>
+</body>
+</html>
